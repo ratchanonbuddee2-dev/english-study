@@ -354,24 +354,46 @@ function aggregateLocal() {
   return Object.values(map);
 }
 
+// ดึง JSON จาก Apps Script: ใส่เวลาต่อท้ายกันแคช, ตั้งเวลาหมด, ลองซ้ำ 1 ครั้ง
+async function fetchBoard() {
+  for (let tryNo = 0; tryNo < 2; tryNo++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(`${SHEET_URL}?t=${Date.now()}`, { cache: "no-store", signal: ctrl.signal });
+      const data = await res.json();
+      if (data && data.ok) return data.players || [];
+    } catch (err) {
+      /* ลองใหม่ */
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+let boardRequest = 0;
 async function loadBoard() {
   const body = $("#board-body");
   const status = $("#board-status");
+  const retry = $("#board-retry");
+  const reqId = ++boardRequest;
   body.innerHTML = "";
+  retry.hidden = true;
   let players = [];
 
   if (SHEET_URL) {
-    status.textContent = "กำลังโหลดคะแนน...";
+    status.textContent = "กำลังโหลดคะแนนของห้อง...";
     $("#board-note").textContent = "คะแนนสูงสุดของแต่ละคนในห้อง";
-    try {
-      const res = await fetch(SHEET_URL);
-      const data = await res.json();
-      players = data.players || [];
-      status.textContent = "";
-    } catch (err) {
-      players = aggregateLocal();
-      status.textContent = "โหลดคะแนนออนไลน์ไม่สำเร็จ แสดงคะแนนในเครื่องนี้แทน";
+    const online = await fetchBoard();
+    if (reqId !== boardRequest) return; // มีการโหลดรอบใหม่แล้ว
+    if (online === null) {
+      status.textContent = "โหลดตารางคะแนนไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดลองอีกครั้ง";
+      retry.hidden = false;
+      return;
     }
+    players = online;
+    status.textContent = "";
   } else {
     players = aggregateLocal();
     $("#board-note").textContent = "คะแนนสูงสุดของแต่ละคนที่เล่นในเครื่องนี้";
@@ -407,6 +429,7 @@ document.addEventListener("click", (e) => {
 $("#review-next").addEventListener("click", () => show("summary"));
 $("#btn-replay").addEventListener("click", replay);
 $("#board-replay").addEventListener("click", replay);
+$("#board-retry").addEventListener("click", loadBoard);
 
 initHome();
 renderLessons();

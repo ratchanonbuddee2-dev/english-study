@@ -7,8 +7,8 @@
   <meta name="description" content="เกมทบทวนและทดสอบความรู้ภาษาอังกฤษ ม.5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <!-- ไอคอน SVG (ชุดเดียวกันทั้งเว็บ) -->
@@ -194,6 +194,9 @@
           <tbody id="board-body"></tbody>
         </table>
         <p id="board-status" class="hint center" role="status"></p>
+        <button id="board-retry" type="button" class="btn btn-ghost" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>ลองอีกครั้ง
+        </button>
       </div>
       <div class="actions stack">
         <button id="board-replay" type="button" class="btn btn-primary">
@@ -206,7 +209,8 @@
     </section>
   </main>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- แก้ไฟล์ js/css แล้ว ให้เพิ่มเลข v ทุกครั้ง มือถือจะได้โหลดไฟล์ใหม่ -->
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
