@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Code เข้าเกม English Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .qr-page { max-width: 560px; margin: 0 auto; padding: var(--s5) var(--s4); }
+    .qr-box { display: grid; place-items: center; padding: var(--s5); background: #fff; border-radius: 16px; }
+    .qr-box img, .qr-box canvas { width: 280px; height: 280px; }
+    .qr-url { word-break: break-all; text-align: center; font-weight: 600; }
+    .print-only { display: none; }
+    @media print {
+      .no-print, .topbar, .foot { display: none !important; }
+      .print-only { display: block; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="qr-page">
+    <section class="card summary">
+      <h1>English Study</h1>
+      <p class="lead">สแกนเพื่อเข้าเกมทบทวนและทดสอบภาษาอังกฤษ</p>
+      <div class="qr-box" id="qr" role="img" aria-label="QR Code ลิงก์เข้าเกม"></div>
+      <p class="qr-url" id="qr-url"></p>
+    </section>
+
+    <form id="qr-form" class="card no-print" novalidate>
+      <label for="url" class="field-label">ลิงก์เว็บเกม</label>
+      <input id="url" type="url" inputmode="url" aria-describedby="url-hint">
+      <p id="url-hint" class="hint">ใส่ลิงก์ GitHub Pages ของกลุ่ม แล้วกดสร้าง QR</p>
+      <div class="actions stack">
+        <button type="submit" class="btn btn-primary">สร้าง QR Code</button>
+        <button type="button" class="btn btn-ghost" id="btn-print">พิมพ์</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // ค่าเริ่มต้น: หน้า index.html ในโฟลเดอร์เดียวกับไฟล์นี้
+    const defaultUrl = new URL("./", location.href).href;
+    const input = document.getElementById("url");
+    input.value = defaultUrl;
+
+    function draw(url) {
+      const box = document.getElementById("qr");
+      box.innerHTML = "";
+      new QRCode(box, { text: url, width: 280, height: 280, correctLevel: QRCode.CorrectLevel.M });
+      document.getElementById("qr-url").textContent = url;
+    }
+
+    document.getElementById("qr-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const url = input.value.trim();
+      if (url) draw(url);
+    });
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+    draw(defaultUrl);
+  </script>
+</body>
+</html>

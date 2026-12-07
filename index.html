@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Study</title>
+  <meta name="description" content="เกมทบทวนและทดสอบความรู้ภาษาอังกฤษ ม.5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ไอคอน SVG (ชุดเดียวกันทั้งเว็บ) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 18V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h14v-4"/><path d="M8 7h8M8 11h5"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M13.5 6.5l4 4"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4v-9Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-go="home" aria-label="กลับหน้าแรก">
+      <span class="brand-mark" aria-hidden="true">ES</span>
+      <span class="brand-text">English Study</span>
+    </button>
+    <nav class="topnav" aria-label="เมนู">
+      <button class="icon-btn" type="button" data-go="lessons" aria-label="เปิดบทเรียน">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span class="icon-label">บทเรียน</span>
+      </button>
+      <button class="icon-btn" type="button" data-go="board" aria-label="ตารางคะแนน">
+        <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span class="icon-label">คะแนน</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- 1. หน้าแรก: กรอกชื่อ + วิธีเล่น + เลือกโหมด -->
+    <section id="screen-home" class="screen" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">ภาษาอังกฤษ ม.5 · 15 ข้อ</p>
+        <h1 id="home-title">ทบทวนและทดสอบ<br>ภาษาอังกฤษ</h1>
+        <p class="lead">อ่านบทเรียนสั้น ๆ ก่อน หรือทำแบบทดสอบเลยก็ได้ ตอบครบ 15 ข้อแล้วดูเฉลยและคะแนนของคุณ</p>
+      </div>
+
+      <form id="name-form" class="card" novalidate>
+        <label for="player-name" class="field-label">ชื่อหรือเลขที่ของคุณ</label>
+        <input id="player-name" name="name" type="text" maxlength="40" autocomplete="nickname"
+               placeholder="เช่น ศิริธิดา เลขที่ 19" aria-describedby="name-hint name-error">
+        <p id="name-hint" class="hint">ใช้ชื่อเดิมทุกครั้ง ระบบจะนับจำนวนครั้งที่คุณเล่นให้</p>
+        <p id="name-error" class="error" role="alert" hidden>กรุณาพิมพ์ชื่อหรือเลขที่ก่อนเริ่ม</p>
+
+        <fieldset class="modes">
+          <legend class="field-label">เลือกโหมด</legend>
+          <button type="submit" class="mode" data-mode="learn">
+            <svg class="mode-icon" aria-hidden="true"><use href="#i-book"/></svg>
+            <span class="mode-text">
+              <strong>เรียนก่อนสอบ</strong>
+              <span>อ่านบทเรียน 5 หัวข้อ แล้วไปทำแบบทดสอบ</span>
+            </span>
+          </button>
+          <button type="submit" class="mode" data-mode="quiz">
+            <svg class="mode-icon" aria-hidden="true"><use href="#i-pencil"/></svg>
+            <span class="mode-text">
+              <strong>ทำแบบทดสอบเลย</strong>
+              <span>สำหรับคนที่มั่นใจแล้ว</span>
+            </span>
+          </button>
+        </fieldset>
+      </form>
+
+      <details class="card howto">
+        <summary>วิธีเล่น</summary>
+        <ol>
+          <li>พิมพ์ชื่อหรือเลขที่ แล้วเลือกโหมด</li>
+          <li>ตอบคำถาม 15 ข้อ ข้อละ 4 ตัวเลือก ระหว่างทำเกมยังไม่บอกว่าถูกหรือผิด</li>
+          <li>ตอบครบแล้วกดส่งคำตอบ เกมแสดงเฉลย ข้อผิดเป็นสีแดง คำตอบที่ถูกเป็นสีเขียว</li>
+          <li>ดูคะแนนและตารางคะแนนของห้อง กดเล่นใหม่ได้ไม่จำกัด</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- 2. หน้าบทเรียน -->
+    <section id="screen-lessons" class="screen" aria-labelledby="lessons-title" hidden>
+      <div class="screen-head">
+        <h2 id="lessons-title">บทเรียน</h2>
+        <p class="lead">5 หัวข้อ ตรงกับคำถามในแบบทดสอบ แตะหัวข้อเพื่ออ่าน</p>
+      </div>
+      <div id="lesson-list" class="lesson-list"></div>
+      <div class="actions sticky-actions">
+        <button id="lessons-back" type="button" class="btn btn-ghost" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>กลับไปทำข้อสอบต่อ
+        </button>
+        <button id="lessons-start" type="button" class="btn btn-primary">
+          ไปทำแบบทดสอบ<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. หน้าคำถาม -->
+    <section id="screen-quiz" class="screen" aria-labelledby="quiz-q" hidden>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="quiz-count">ข้อ 1 / 15</span>
+          <span id="quiz-topic" class="chip"></span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="ความคืบหน้า" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="card question-card">
+        <p id="quiz-q" class="question"></p>
+        <div id="quiz-choices" class="choices" role="radiogroup" aria-labelledby="quiz-q"></div>
+      </div>
+
+      <div id="dots" class="dots" aria-label="ข้อที่ตอบแล้ว"></div>
+
+      <div class="actions sticky-actions">
+        <button id="quiz-prev" type="button" class="btn btn-ghost">
+          <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>ก่อนหน้า
+        </button>
+        <button id="quiz-next" type="button" class="btn btn-primary">
+          ถัดไป<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+      <p id="quiz-warn" class="hint center" role="status"></p>
+    </section>
+
+    <!-- 4. หน้าเฉลย -->
+    <section id="screen-review" class="screen" aria-labelledby="review-title" hidden>
+      <div class="screen-head">
+        <h2 id="review-title">เฉลย</h2>
+        <p class="lead"><span id="review-score"></span></p>
+        <ul class="legend">
+          <li><span class="tag tag-ok"><svg class="icon sm" aria-hidden="true"><use href="#i-check"/></svg>คำตอบที่ถูก</span></li>
+          <li><span class="tag tag-bad"><svg class="icon sm" aria-hidden="true"><use href="#i-x"/></svg>คำตอบของคุณที่ผิด</span></li>
+        </ul>
+      </div>
+      <ol id="review-list" class="review-list"></ol>
+      <div class="actions sticky-actions">
+        <button id="review-next" type="button" class="btn btn-primary">
+          ดูสรุปคะแนน<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. หน้าสรุปคะแนน -->
+    <section id="screen-summary" class="screen" aria-labelledby="summary-title" hidden>
+      <div class="card summary">
+        <p class="eyebrow" id="summary-name"></p>
+        <h2 id="summary-title" class="sr-only">สรุปคะแนน</h2>
+        <div class="score-ring" id="score-ring" style="--p:0">
+          <span class="score-num" id="summary-score">0</span>
+          <span class="score-total">/ 15</span>
+        </div>
+        <p id="summary-msg" class="summary-msg"></p>
+        <dl class="stats">
+          <div><dt>โหมด</dt><dd id="summary-mode"></dd></div>
+          <div><dt>ครั้งที่เล่น</dt><dd id="summary-attempt">-</dd></div>
+        </dl>
+        <p id="save-status" class="hint center" role="status"></p>
+        <div id="topic-breakdown" class="breakdown"></div>
+      </div>
+      <div class="actions stack">
+        <button id="btn-replay" type="button" class="btn btn-primary">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>เล่นใหม่
+        </button>
+        <button type="button" class="btn btn-ghost" data-go="review">ดูเฉลยอีกครั้ง</button>
+        <button type="button" class="btn btn-ghost" data-go="board">
+          <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>ตารางคะแนน
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. หน้าตารางคะแนน -->
+    <section id="screen-board" class="screen" aria-labelledby="board-title" hidden>
+      <div class="screen-head">
+        <h2 id="board-title">ตารางคะแนน</h2>
+        <p class="lead" id="board-note">คะแนนสูงสุดของแต่ละคน</p>
+      </div>
+      <div class="card table-card">
+        <table class="board">
+          <thead>
+            <tr><th scope="col">อันดับ</th><th scope="col">ชื่อ</th><th scope="col">สูงสุด</th><th scope="col">ครั้ง</th></tr>
+          </thead>
+          <tbody id="board-body"></tbody>
+        </table>
+        <p id="board-status" class="hint center" role="status"></p>
+      </div>
+      <div class="actions stack">
+        <button id="board-replay" type="button" class="btn btn-primary">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>เล่นใหม่
+        </button>
+        <button type="button" class="btn btn-ghost" data-go="home">
+          <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>หน้าแรก
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
